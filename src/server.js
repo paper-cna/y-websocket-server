@@ -7,7 +7,7 @@ import { setupWSConnection } from './utils.js'
 
 const wss = new WebSocket.Server({ noServer: true })
 const host = process.env.HOST || 'localhost'
-const port = number.parseInt(process.env.PORT || '1234')
+const port = number.parseInt(process.env.PORT || '3001')
 
 const server = http.createServer((_request, response) => {
   response.writeHead(200, { 'Content-Type': 'text/plain' })
@@ -29,3 +29,5 @@ server.on('upgrade', (request, socket, head) => {
 server.listen(port, host, () => {
   console.log(`running at '${host}' on port ${port}`)
 })
+
+server.listen(port, '0.0.0.0');
